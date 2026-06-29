@@ -181,9 +181,8 @@ export BAT_STYLE=numbers
 
 [[ -f $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
 
-unalias sc
 sc() {
-    sesh connect $(sesh list -i -t | fzf --ansi --highlight-line --prompt '→ ' --layout reverse)
+    sesh connect $(sesh list -i | fzf --ansi --highlight-line --prompt '→ ' --layout reverse)
 }
 
 ~/.bin/lyrical.sh
