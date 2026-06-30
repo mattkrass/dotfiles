@@ -15,4 +15,17 @@ config.color_scheme = "Dracula (Official)"
 
 config.send_composed_key_when_right_alt_is_pressed = false
 
+--- keybindings
+local act = wezterm.action
+config.keys = {
+	{
+		key = "k",
+		mods = "CMD",
+		action = act.Multiple({
+			act.SendKey({ key = "a", mods = "CTRL" }),
+			act.SendKey({ key = "K" }),
+		}),
+	},
+}
+
 return config
