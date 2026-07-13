@@ -82,6 +82,17 @@ if type -p fzf >/dev/null; then
 fi
 
 zvm_after_init_commands+=("bindkey '^[[A' up-line-or-beginning-search" "bindkey '^[[B' down-line-or-beginning-search")
+
+# Ctrl-A K -> run sc, but only when this terminal has no tmux client attached
+sc-launch() {
+  if ! tmux list-clients -F '#{client_tty}' 2>/dev/null | grep -qxF "$TTY"; then
+    zle push-line
+    BUFFER="sc"
+    zle accept-line
+  fi
+}
+zvm_after_init_commands+=("zle -N sc-launch" "bindkey '^AK' sc-launch")
+
 zvm_config() {
     # Always starting with insert mode for each command line
     ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
@@ -98,6 +109,8 @@ plugins=(
     zsh-autosuggestions
 )
 source $ZSH/oh-my-zsh.sh
+unsetopt auto_cd
+eval "$(zoxide init --cmd cd zsh)"
 
 # User configuration
 
